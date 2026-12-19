@@ -4,43 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090e1e">
-<title>Ankit AI Advanced</title>
+<meta name="theme-color" content="#0b1020">
+<title>Ankit AI</title>
 <style>
-:root{--bg:#090e1e;--panel:#151f36;--accent:#806cff;--text:#f7f8ff;--muted:#aab6ce}
+:root{--bg:#0b1020;--panel:#18233b;--accent:#806cff;--muted:#aab6ce}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-header{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;background:#10182b;border-bottom:1px solid #293653}
-.logo{font-size:21px;font-weight:bold;color:#b7aaff}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header{padding:14px;background:#111a30;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293653}
+.logo{font-size:22px;font-weight:bold;color:#b7aaff}
 .sub{font-size:11px;color:var(--muted);margin-top:4px}
-button{border:0;cursor:pointer;color:white;background:#273858;border-radius:12px;padding:10px}
-.tools{display:flex;gap:7px;padding:9px;overflow-x:auto;background:#0d1426}
+button{border:0;border-radius:11px;padding:10px;background:#293a5d;color:white;cursor:pointer}
+.tools{display:flex;gap:7px;padding:9px;overflow:auto}
 .tools button{white-space:nowrap;font-size:12px}
 #chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:94%;padding:13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
+.msg{max-width:95%;padding:13px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
 .user{align-self:flex-end;background:#6354cf}
 .ai{align-self:flex-start;background:var(--panel);border:1px solid #ffffff18}
-.msg img{max-width:100%;max-height:300px;border-radius:12px;margin-top:8px}
-.actions,.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.actions button{font-size:11px;padding:7px 10px}
-.composer{display:flex;gap:7px;padding:10px;background:#10182b;border-top:1px solid #293653}
-#input{flex:1;min-width:0;background:#1a2741;color:white;border:1px solid #394a70;border-radius:24px;padding:12px;outline:none}
-#send{background:var(--accent);font-size:19px}
-#preview{display:none;padding:8px;background:#111b30;align-items:center;gap:10px}
+.actions{display:flex;gap:7px;margin-top:9px}
+.actions button{font-size:11px;padding:7px}
+.composer{display:flex;gap:7px;padding:10px;background:#111a30}
+#input{flex:1;min-width:0;border-radius:22px;padding:12px;background:#202d49;color:white;border:1px solid #425477}
+#send{background:var(--accent);font-size:18px}
+#preview{display:none;align-items:center;gap:10px;padding:8px}
 #preview img{width:55px;height:55px;object-fit:cover;border-radius:8px}
-#settings{display:none;position:fixed;inset:5%;z-index:5;background:#14203a;border:1px solid #64749b;border-radius:18px;padding:17px;overflow:auto;box-shadow:0 0 50px #000b}
-#settings input,#settings select{width:100%;padding:11px;background:#091225;color:white;border:1px solid #475778;border-radius:9px;margin:5px 0 12px}
-label{font-size:13px;color:#d5def2}
-#settings h3{margin-top:0}
-.note{font-size:11px;color:#aab6ce;line-height:1.5}
-.code{display:none;background:#080d19;color:#b9edff;padding:10px;border-radius:10px;white-space:pre-wrap;overflow:auto;max-height:320px;font-size:11px}
-.code.show{display:block}
-.star{width:40px;height:40px;display:inline-block;overflow:hidden;position:relative;background:#080d25;border-radius:50%;vertical-align:middle;margin-right:9px}
+#settings{display:none;position:fixed;inset:4%;z-index:5;background:#18233b;border:1px solid #60729a;border-radius:18px;padding:17px;overflow:auto}
+#settings input,#settings select{width:100%;padding:11px;background:#0b1428;color:white;border:1px solid #425477;border-radius:9px;margin:6px 0 13px}
+label{font-size:13px}
+.code{background:#080d19;color:#b9edff;padding:10px;border-radius:10px;white-space:pre-wrap;overflow:auto;max-height:320px;font-size:11px}
+.star{display:inline-block;position:relative;overflow:hidden;width:42px;height:42px;vertical-align:middle}
 .star i{position:absolute;top:-10px;color:#ffe58a;animation:fall 1s linear infinite}
-.star i:nth-child(2){left:25%;animation-delay:.3s}
-.star i:nth-child(3){left:55%;animation-delay:.6s}
-.star i:nth-child(4){left:80%;animation-delay:.2s}
-@keyframes fall{to{transform:translateY(55px);opacity:0}}
+.star i:nth-child(2){left:30%;animation-delay:.3s}
+.star i:nth-child(3){left:60%;animation-delay:.6s}
+@keyframes fall{to{transform:translateY(50px);opacity:0}}
 </style>
 </head>
 <body>
@@ -48,365 +43,218 @@ label{font-size:13px;color:#d5def2}
  <div><div class="logo">✦ Ankit AI</div><div class="sub">Your Personal AI Assistant</div></div>
  <button onclick="openSettings()">⚙️</button>
 </header>
-
 <div class="tools">
  <button onclick="toggleVoice()" id="voiceBtn">🔊 Voice ON</button>
- <button onclick="setMode('chat')">💬 Chat</button>
- <button onclick="setMode('image')">🎨 Image</button>
- <button onclick="setMode('code')">💻 Code</button>
- <button onclick="weather()">🌦️ Weather</button>
- <button onclick="songs()">🎵 Songs</button>
- <button onclick="quizStart()">📝 Quiz</button>
- <button onclick="joke()">😂 Joke</button>
- <button onclick="games()">🎮 Games</button>
- <button onclick="theme()">🎨 Theme</button>
- <button onclick="clearChat()">🗑️ Clear</button>
+ <button onclick="setMode('chat')">Chat</button>
+ <button onclick="setMode('image')">Image</button>
+ <button onclick="setMode('code')">Code</button>
+ <button onclick="joke()">Joke</button>
+ <button onclick="quiz()">Quiz</button>
+ <button onclick="game()">Game</button>
+ <button onclick="theme()">Theme</button>
+ <button onclick="clearChat()">Clear</button>
 </div>
-
 <div id="chat">
- <div class="msg ai">नमस्ते! 🙏 Ankit AI में आपका स्वागत है।
-
-मुझसे कोई भी सवाल पूछो, फोटो भेजो या app/game का पूरा code बनवाओ।
-
-Settings में अपनी API keys डालना न भूलें।</div>
+ <div class="msg ai">नमस्ते! Ankit AI में आपका स्वागत है। सवाल पूछो, फोटो भेजो या पूरा app/game code बनवाओ।</div>
 </div>
-
 <div id="preview">
  <img id="previewImg" alt="Selected photo">
- <span style="flex:1;font-size:12px">Photo selected</span>
+ <span style="flex:1">Photo selected</span>
  <button onclick="removeImage()">✖</button>
 </div>
-
 <div class="composer">
  <button onclick="voiceInput()">🎤</button>
  <button onclick="$('file').click()">＋</button>
- <input id="input" placeholder="Ankit AI से कुछ पूछो..." onkeydown="if(event.key==='Enter')send()">
+ <input id="input" placeholder="Ankit AI से पूछो..." onkeydown="if(event.key==='Enter')send()">
  <button id="send" onclick="send()">➤</button>
 </div>
 <input id="file" type="file" accept="image/*" hidden onchange="pickImage(event)">
-
 <div id="settings">
- <h3>⚙️ AI Settings</h3>
- <label>Provider Mode</label>
- <select id="provider">
-  <option value="auto">Auto: Gemini first, Pollinations backup</option>
-  <option value="gemini">Gemini only</option>
-  <option value="pollinations">Pollinations only</option>
- </select>
- <label>Gemini API Key</label>
- <input id="gkey" type="password" placeholder="Enter Gemini API key">
+ <h3>⚙️ Settings</h3>
+ <label>Provider</label>
+ <select id="provider"><option value="auto">Auto</option><option value="gemini">Gemini only</option><option value="pollinations">Pollinations only</option></select>
  <label>Gemini Model</label>
  <input id="gmodel" value="gemini-2.5-flash">
- <label>Pollinations API Key</label>
- <input id="pkey" type="password" placeholder="Enter Pollinations API key">
- <label>Pollinations Chat Model</label>
+ <label>Pollinations Model</label>
  <input id="pmodel" value="openai">
- <label>Vision Model</label>
- <input id="vmodel" value="gemini-2.5-flash">
- <label>Code Model</label>
- <input id="cmodel" value="openai">
- <div class="note">Model names provider ke hisaab se badal sakte hain. Agar model unavailable error aaye, provider ke dashboard mein available model name check karke yahan update karein. API keys kisi ke saath share mat karein.</div>
- <div class="btns">
-  <button onclick="saveSettings()" style="background:#16834b">Save</button>
-  <button onclick="testAI()">Test AI</button>
-  <button onclick="closeSettings()">Close</button>
- </div>
- <div id="testStatus" class="note"></div>
+ <p style="font-size:12px;color:#bbc8df">API keys code में ANKIT_AI_CONFIG के अंदर बदल सकते हो। Settings में डाली गई keys इस browser में save होंगी।</p>
+ <button onclick="saveSettings()">Save Settings</button>
+ <button onclick="testAI()">Test AI</button>
+ <button onclick="closeSettings()">Close</button>
+ <div id="status"></div>
 </div>
-
 <script>
-"use strict";
-const $=id=>document.getElementById(id);
-let mode="chat",imageData=null,voiceOn=true,history=[],busy=false;
-let quizActive=false,quizNo=0,quizScore=0,themeNo=0;
-let speechButton=null;
+// ========================================
+// ANKIT AI - API KEY CONFIGURATION
+// अपनी API keys केवल इसी जगह डालें
+// ========================================
+const ANKIT_AI_CONFIG={
+ GEMINI_API_KEY:"",
+ POLLINATIONS_API_KEY:"PASTE_YOUR_POLLINATIONS_API_KEY_HERE",
+ AUTO_PROVIDER:true
+};
 
-function add(who,text){
- const d=document.createElement("div");
- d.className="msg "+who;
- const content=document.createElement("div");
- content.textContent=text;
- d.appendChild(content);
- if(who==="ai"){
+const $=id=>document.getElementById(id);
+let mode="chat",imageData=null,voiceOn=true,busy=false,history=[];
+function getKey(name){
+ const saved=localStorage.getItem(name);
+ if(saved)return saved;
+ return name==="gkey"?ANKIT_AI_CONFIG.GEMINI_API_KEY:ANKIT_AI_CONFIG.POLLINATIONS_API_KEY;
+}
+function add(type,text){
+ const d=document.createElement("div");d.className="msg "+type;
+ const t=document.createElement("div");t.textContent=text;d.appendChild(t);
+ if(type==="ai"){
   const a=document.createElement("div");a.className="actions";
-  const sp=document.createElement("button");
-  sp.textContent="🔊 सुनें";
-  sp.onclick=()=>speak(text,sp,true);
-  const cp=document.createElement("button");
-  cp.textContent="📋 Copy";
-  cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);cp.textContent="Copied ✓"}catch(e){cp.textContent="Copy unavailable"}};
-  a.append(sp,cp);d.appendChild(a);
+  const b=document.createElement("button");b.textContent="🔊 सुनें";b.onclick=()=>speak(text,true);
+  const c=document.createElement("button");c.textContent="📋 Copy";c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.textContent="Copied ✓"}catch(e){c.textContent="Copy unavailable"}};
+  a.append(b,c);d.appendChild(a);
  }
- $("chat").appendChild(d);
- $("chat").scrollTop=$("chat").scrollHeight;
- return d;
+ $("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;return d;
 }
-function waiting(){
- const d=document.createElement("div");d.className="msg ai";d.id="wait";
- d.innerHTML='<span class="star"><i>✦</i><i>✦</i><i>✧</i><i>✦</i></span> Ankit AI सोच रहा है...';
- $("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;
-}
-function doneWait(){const w=$("wait");if(w)w.remove()}
-function speak(text,button,manual=false){
+function speak(text,manual=false){
  if(!voiceOn&&!manual)return;
- if(!("speechSynthesis" in window)){add("ai","इस browser में voice support उपलब्ध नहीं है।");return}
- if(speechSynthesis.speaking&&speechButton===button){speechSynthesis.cancel();if(button)button.textContent="🔊 सुनें";speechButton=null;return}
+ if(!window.speechSynthesis)return;
  speechSynthesis.cancel();
- if(speechButton)speechButton.textContent="🔊 सुनें";
- const u=new SpeechSynthesisUtterance(String(text).slice(0,8000));
+ const u=new SpeechSynthesisUtterance(text.slice(0,8000));
  u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
- u.onstart=()=>{speechButton=button;if(button)button.textContent="⏹️ बंद करें"};
- u.onend=u.onerror=()=>{if(button)button.textContent="🔊 सुनें";speechButton=null};
  speechSynthesis.speak(u);
 }
-function toggleVoice(){
- voiceOn=!voiceOn;
- if(!voiceOn)speechSynthesis.cancel();
- $("voiceBtn").textContent=voiceOn?"🔊 Voice ON":"🔇 Voice OFF";
- add("ai",voiceOn?"Voice ON":"Voice OFF");
-}
-function setMode(m){
- mode=m;
- $("input").placeholder=m==="code"?"Kaunsa app/game banana hai?":m==="image"?"Image ka prompt likho...":"Ask Ankit AI...";
- add("ai",m.toUpperCase()+" mode ON");
-}
+function toggleVoice(){voiceOn=!voiceOn;$("voiceBtn").textContent=voiceOn?"🔊 Voice ON":"🔇 Voice OFF";if(!voiceOn)speechSynthesis.cancel()}
+function setMode(m){mode=m;add("ai",m+" mode ON")}
 function openSettings(){
  $("provider").value=localStorage.getItem("provider")||"auto";
- $("gkey").value=localStorage.getItem("gkey")||"";
- $("pkey").value=localStorage.getItem("pkey")||"";
  $("gmodel").value=localStorage.getItem("gmodel")||"gemini-2.5-flash";
  $("pmodel").value=localStorage.getItem("pmodel")||"openai";
- $("vmodel").value=localStorage.getItem("vmodel")||"gemini-2.5-flash";
- $("cmodel").value=localStorage.getItem("cmodel")||"openai";
  $("settings").style.display="block";
 }
 function closeSettings(){$("settings").style.display="none"}
 function saveSettings(){
- ["provider","gkey","pkey","gmodel","pmodel","vmodel","cmodel"].forEach(k=>localStorage.setItem(k,$(k).value.trim()));
- closeSettings();add("ai","Settings save ho gayi.");
+ ["provider","gmodel","pmodel"].forEach(k=>localStorage.setItem(k,$(k).value));
+ closeSettings();add("ai","Settings saved.");
 }
-function key(k){return localStorage.getItem(k)||""}
-function model(k,def){return key(k)||def}
-function languageRule(q){
- if(/[\u0900-\u097F]/.test(q))return "Answer in the same language and script as the question. Sanskrit questions must be answered in correct Sanskrit Devanagari, not Hindi.";
- return "Answer in the same language as the user. For Hinglish, use simple Hinglish.";
+function wait(){
+ const d=document.createElement("div");d.className="msg ai";d.id="waiting";
+ d.innerHTML='<span class="star"><i>✦</i><i>✧</i><i>✦</i></span> Ankit AI सोच रहा है...';
+ $("chat").appendChild(d);
 }
-async function fetchTimeout(url,options,ms=60000){
- const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
- try{return await fetch(url,{...options,signal:c.signal})}
- finally{clearTimeout(t)}
+function stopWait(){$("waiting")?.remove()}
+async function request(url,options){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);
+ try{return await fetch(url,{...options,signal:controller.signal})}
+ finally{clearTimeout(timer)}
 }
 async function gemini(messages,vision=false){
- const k=key("gkey");if(!k)throw Error("Gemini API key missing");
- const m=vision?model("vmodel","gemini-2.5-flash"):model("gmodel","gemini-2.5-flash");
- const sys=messages.find(x=>x.role==="system")?.content||"";
- const contents=messages.filter(x=>x.role!=="system").map(x=>{
-  let parts=[];
-  if(typeof x.content==="string")parts=[{text:x.content}];
-  else for(const p of x.content){
+ const k=getKey("gkey");
+ if(!k||k.includes("PASTE_YOUR"))throw Error("Gemini API key code mein add karo.");
+ const model=localStorage.getItem("gmodel")||"gemini-2.5-flash";
+ const contents=messages.map(m=>{
+  const parts=[];
+  if(typeof m.content==="string")parts.push({text:m.content});
+  else m.content.forEach(p=>{
    if(p.type==="text")parts.push({text:p.text});
    if(p.type==="image_url"){
-    const z=p.image_url.url.match(/^data:(image\/[^;]+);base64,(.+)$/);
-    if(z)parts.push({inline_data:{mime_type:z[1],data:z[2]}});
+    const x=p.image_url.url.match(/^data:(image\/[^;]+);base64,(.+)$/);
+    if(x)parts.push({inline_data:{mime_type:x[1],data:x[2]}});
    }
-  }
-  return {role:x.role==="assistant"?"model":"user",parts};
+  });
+  return {role:m.role==="assistant"?"model":"user",parts};
  });
- const body={contents,generationConfig:{temperature:.35,maxOutputTokens:vision?5000:5000}};
- if(sys)body.systemInstruction={parts:[{text:sys}]};
- const r=await fetchTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent",{
-  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify(body)
+ const r=await request("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
+  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},
+  body:JSON.stringify({contents,generationConfig:{temperature:.35,maxOutputTokens:6000}})
  });
  const j=await r.json();
  if(!r.ok)throw Error(j.error?.message||"Gemini HTTP "+r.status);
- const answer=j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("");
- if(!answer)throw Error("Gemini empty response");
- return answer;
+ const a=j.candidates?.[0]?.content?.parts?.map(x=>x.text||"").join("");
+ if(!a)throw Error("Empty Gemini response");return a;
 }
-async function pollinations(messages,kind="chat"){
- const k=key("pkey");if(!k)throw Error("Pollinations API key missing");
- const m=kind==="code"?model("cmodel","openai"):kind==="vision"?model("vmodel","gemini-2.5-flash"):model("pmodel","openai");
- const r=await fetchTimeout("https://gen.pollinations.ai/v1/chat/completions",{
-  method:"POST",
-  headers:{"Content-Type":"application/json","Authorization":"Bearer "+k},
-  body:JSON.stringify({model:m,messages,max_tokens:6000,temperature:.35})
+async function pollinations(messages){
+ const k=getKey("pkey");
+ if(!k||k.includes("PASTE_YOUR"))throw Error("Pollinations API key code mein add karo.");
+ const r=await request("https://gen.pollinations.ai/v1/chat/completions",{
+  method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+k},
+  body:JSON.stringify({model:localStorage.getItem("pmodel")||"openai",messages,max_tokens:6000})
  });
  const j=await r.json();
  if(!r.ok)throw Error(j.error?.message||"Pollinations HTTP "+r.status);
  const a=j.choices?.[0]?.message?.content;
- if(!a)throw Error("Pollinations empty response");
- return typeof a==="string"?a:JSON.stringify(a);
+ if(!a)throw Error("Empty response");return typeof a==="string"?a:JSON.stringify(a);
 }
-async function askAI(messages,kind="chat"){
- const p=key("provider")||"auto";
- if(p==="gemini")return gemini(messages,kind==="vision");
- if(p==="pollinations")return pollinations(messages,kind);
- try{return await gemini(messages,kind==="vision")}
- catch(e){
-  if(key("pkey"))return pollinations(messages,kind);
-  throw Error("Gemini: "+e.message+". Backup ke liye Pollinations key bhi save karein.");
- }
-}
-function systemPrompt(){
- return "You are Ankit AI, a helpful multilingual assistant. "+languageRule("same language")+
- " For coding requests, provide complete working code, all HTML CSS JavaScript, no omitted sections, no TODO placeholders. For homework, answer every readable question and preserve numbering.";
+async function ask(messages){
+ const p=localStorage.getItem("provider")||"auto";
+ if(p==="gemini")return gemini(messages);
+ if(p==="pollinations")return pollinations(messages);
+ try{return await gemini(messages)}
+ catch(e){if(getKey("pkey")&&!getKey("pkey").includes("PASTE_YOUR"))return pollinations(messages);throw e}
 }
 function pickImage(e){
  const f=e.target.files?.[0];if(!f)return;
- if(!f.type.startsWith("image/")){add("ai","Please select an image.");return}
- if(f.size>15*1024*1024){add("ai","Image 15 MB se chhoti honi chahiye.");return}
- const r=new FileReader();
- r.onload=()=>{
+ if(!f.type.startsWith("image/")){add("ai","Image file select karo.");return}
+ const reader=new FileReader();
+ reader.onload=()=>{
   const im=new Image();
   im.onload=()=>{
    const scale=Math.min(1,1400/Math.max(im.width,im.height));
-   const c=document.createElement("canvas");
-   c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
+   const c=document.createElement("canvas");c.width=im.width*scale;c.height=im.height*scale;
    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
    imageData=c.toDataURL("image/jpeg",.82);
    $("previewImg").src=imageData;$("preview").style.display="flex";
-  };
-  im.src=r.result;
- };
- r.readAsDataURL(f);e.target.value="";
+  };im.src=reader.result;
+ };reader.readAsDataURL(f);e.target.value="";
 }
 function removeImage(){imageData=null;$("preview").style.display="none"}
-function extractCode(s){
- s=String(s).trim();
- s=s.replace(/^```(?:html)?\s*/i,"").replace(/\s*```$/,"");
- const i=s.toLowerCase().indexOf("<!doctype html");
- if(i>=0)s=s.slice(i);
- return s;
-}
-function codeResult(raw){
- const code=extractCode(raw);
- const d=document.createElement("div");d.className="msg ai";
- const h=document.createElement("b");h.textContent="💻 Complete code response";d.appendChild(h);
- const pre=document.createElement("pre");pre.className="code show";pre.textContent=code;d.appendChild(pre);
- const row=document.createElement("div");row.className="btns";
- const copy=document.createElement("button");copy.textContent="📋 Copy";
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(code);copy.textContent="Copied ✓"}catch(e){pre.style.userSelect="text";copy.textContent="Select code to copy"}};
- const save=document.createElement("button");save.textContent="⬇ Save HTML";
- save.onclick=()=>download("Ankit_AI_Project.html",code);
- const run=document.createElement("button");run.textContent="▶ Preview";
- run.onclick=()=>{const u=URL.createObjectURL(new Blob([code],{type:"text/html"}));const w=window.open(u,"_blank");if(!w)alert("Popup blocked. Save HTML use karein.");setTimeout(()=>URL.revokeObjectURL(u),60000)};
- row.append(copy,save,run);d.appendChild(row);$("chat").appendChild(d);
-}
-function download(name,content){
- const u=URL.createObjectURL(new Blob([content],{type:"text/html"}));
- const a=document.createElement("a");a.href=u;a.download=name;a.click();
- setTimeout(()=>URL.revokeObjectURL(u),3000);
-}
 async function send(){
  const q=$("input").value.trim(),img=imageData;
- if(!q&&!img)return;
- if(busy)return;
- $("input").value="";busy=true;
- const user=add("user",q||"Please read this photo");
- if(img){const im=document.createElement("img");im.src=img;user.appendChild(im);removeImage()}
- if(quizActive&&!img){quizAnswer(q);busy=false;return}
- waiting();
+ if((!q&&!img)||busy)return;
+ busy=true;$("input").value="";
+ const u=add("user",q||"Photo question");if(img){const im=document.createElement("img");im.src=img;u.appendChild(im);removeImage()}
+ wait();
  try{
+  let prompt=q;
+  if(mode==="code")prompt="Create a complete working single-file HTML app with CSS and JavaScript. Include all functions, no TODO placeholders, and all buttons must work. User request: "+q;
+  const system="You are Ankit AI. Answer in the user's language. Sanskrit questions must be answered in Sanskrit Devanagari. For code requests provide the complete project, not fragments.";
+  let messages=[{role:"user",content:system+"\n"+prompt}];
   let ans;
-  if(mode==="image"&&!img){
-   const u="https://image.pollinations.ai/prompt/"+encodeURIComponent(q)+"?width=768&height=768&nologo=true";
-   doneWait();const d=add("ai","🎨 Image generation result");
-   const im=document.createElement("img");im.src=u;im.alt="Generated image";
-   im.onerror=()=>add("ai","Image generate nahi ho paayi. Baad mein try karo.");
-   d.appendChild(im);busy=false;return;
-  }
-  if(img){
-   const instruction="Inspect the uploaded image carefully. "+languageRule(q)+" Solve all readable homework questions, preserve numbering, show steps where useful. If unclear, identify the unclear part. User prompt: "+q;
-   ans=await askAI([{role:"user",content:[{type:"text",text:instruction},{type:"image_url",image_url:{url:img}}]}],"vision");
-  }else{
-   const codeMode=mode==="code"||/(complete|full|poora|पूरा).*(code|कोड|app|game)/i.test(q);
-   const prompt=codeMode?
-    "Create the complete working project for this request: "+q+". Return one full self-contained HTML document including CSS and JS. Every button must work. No TODO, no omitted code, no placeholder.":"User question: "+q;
-   const msgs=[{role:"system",content:systemPrompt()},...history.slice(-8),{role:"user",content:prompt}];
-   ans=await askAI(msgs,codeMode?"code":"chat");
-   history.push({role:"user",content:q},{role:"assistant",content:ans});
-   if(history.length>16)history=history.slice(-16);
-   if(codeMode){doneWait();codeResult(ans);busy=false;return}
-  }
-  doneWait();add("ai",ans);
-  if(voiceOn)speak(ans,null);
- }catch(e){doneWait();add("ai","⚠️ Error: "+e.message+"\n\nInternet aur API settings check karein.");}
+  if(img)ans=await gemini([{role:"user",content:[{type:"text",text:system+"\nSolve the homework in the image. Answer in the same language as the question. "+q},{type:"image_url",image_url:{url:img}}]}],true);
+  else ans=await ask(messages);
+  stopWait();
+  if(mode==="code")showCode(ans);else add("ai",ans);
+  if(voiceOn)speak(ans);
+ }catch(e){stopWait();add("ai","Error: "+e.message)}
  busy=false;
 }
-function clearChat(){if(confirm("Clear chat?")){$("chat").innerHTML="";history=[];add("ai","Chat clear ho gayi.")}}
+function showCode(raw){
+ let code=raw.replace(/^```html\s*/i,"").replace(/\s*```$/,"");
+ const d=add("ai","Complete code ready.");
+ const pre=document.createElement("pre");pre.className="code";pre.textContent=code;d.appendChild(pre);
+ const row=document.createElement("div");row.className="actions";
+ const copy=document.createElement("button");copy.textContent="Copy Code";copy.onclick=()=>navigator.clipboard.writeText(code);
+ const save=document.createElement("button");save.textContent="Save HTML";save.onclick=()=>download(code);
+ const run=document.createElement("button");run.textContent="Preview";run.onclick=()=>{const url=URL.createObjectURL(new Blob([code],{type:"text/html"}));window.open(url,"_blank")};
+ row.append(copy,save,run);d.appendChild(row);
+}
+function download(code){
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([code],{type:"text/html"}));
+ a.href=url;a.download="Ankit_AI_Project.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function clearChat(){if(confirm("Clear chat?")){$("chat").innerHTML="";history=[]}}
 function theme(){
- themeNo=(themeNo+1)%4;
- const colors=["#090e1e","#171020","#09221f","#20120c"];
- document.documentElement.style.setProperty("--bg",colors[themeNo]);
- add("ai","Theme changed 🎨");
+ const c=["#0b1020","#171020","#09221f","#20120c"];
+ theme.n=(theme.n||0)+1;document.documentElement.style.setProperty("--bg",c[theme.n%4]);
 }
-function joke(){const a=["Teacher: Homework kahan hai? Student: Sir, homework ghar par hai! 😂","Pappu: Wi-Fi slow hai. Dost: Password kya hai? Pappu: Wait kar raha hoon! 😂","Computer ne chai kyu nahi pi? Kyunki usme Java already tha! 😂"];add("ai",a[Math.floor(Math.random()*a.length)])}
-function songs(){const d=add("ai","🎵 Song search");const b=document.createElement("button");b.textContent="Search Hindi songs on YouTube";b.onclick=()=>window.open("https://www.youtube.com/results?search_query=Hindi+songs","_blank");d.appendChild(b)}
-function weather(){
- add("ai","🌦️ Live weather ke liye location-based weather service connect karni hogi. Is build mein live weather API configured nahi hai.");
-}
-const questions=[
- ["भारत की राजधानी क्या है?","delhi","A) Delhi  B) Mumbai  C) Kolkata"],
- ["2 + 2 × 2 कितना है?","6","A) 4  B) 6  C) 8"],
- ["ताजमहल कहाँ है?","agra","A) Delhi  B) Agra  C) Jaipur"]
-];
-function quizStart(){quizActive=true;quizNo=0;quizScore=0;quizAsk()}
-function quizAsk(){if(quizNo>=questions.length){quizActive=false;add("ai","Quiz complete! Score: "+quizScore+"/"+questions.length);return}add("ai","Q"+(quizNo+1)+": "+questions[quizNo][0]+"\n"+questions[quizNo][2]+"\nA, B ya C likho.")}
-function quizAnswer(q){
- const a=q.toLowerCase(),correct=questions[quizNo][1];
- const ok=(correct==="delhi"&&(a==="a"||a.includes("delhi")))||(correct==="6"&&(a==="b"||a==="6"))||(correct==="agra"&&(a==="b"||a.includes("agra")));
- if(ok)quizScore++;
- add("ai",ok?"Correct! ✓":"Correct answer: "+correct);
- quizNo++;quizAsk();
-}
-function games(){
- const d=add("ai","🎮 Choose a simple game");
- ["Tic Tac Toe","Dice","Calculator"].forEach(n=>{
-  const b=document.createElement("button");b.textContent=n;b.style.margin="4px";
-  b.onclick=()=>n==="Tic Tac Toe"?ticTacToe():n==="Dice"?dice():calc();
-  d.appendChild(b);
- });
-}
-function dice(){add("ai","🎲 Dice: "+(Math.floor(Math.random()*6)+1))}
-function calc(){
- const q=prompt("Calculation likho, jaise 25+45");if(!q)return;
- if(!/^[0-9+\-*/().%\s]+$/.test(q)){add("ai","Invalid calculation");return}
- try{const r=Function('"use strict";return ('+q+')')();if(!Number.isFinite(r))throw Error();add("ai",q+" = "+r)}catch(e){add("ai","Calculation error")}
-}
-function ticTacToe(){
- let board=Array(9).fill(""),turn="X",over=false;
- const d=add("ai","❌⭕ Tic Tac Toe");
- const grid=document.createElement("div");grid.style.cssText="display:grid;grid-template-columns:repeat(3,55px);gap:5px";
- function draw(){
-  grid.innerHTML="";
-  board.forEach((v,i)=>{
-   const b=document.createElement("button");b.style.cssText="width:55px;height:55px;font-size:23px";b.textContent=v||"·";
-   b.onclick=()=>{
-    if(v||over)return;board[i]=turn;
-    const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    if(wins.some(x=>board[x[0]]&&board[x[0]]===board[x[1]]&&board[x[1]]===board[x[2]])){over=true;add("ai",turn+" wins!")}
-    else if(board.every(Boolean)){over=true;add("ai","Draw!")}
-    else turn=turn==="X"?"O":"X";
-    draw();
-   };grid.appendChild(b);
-  });
- }
- draw();d.appendChild(grid);
-}
+function joke(){add("ai",["Teacher: Homework? Student: Network nahi tha! 😂","Computer ka favourite drink? Java! 😂"][Math.floor(Math.random()*2)])}
+function quiz(){add("ai","Quiz: भारत की राजधानी क्या है? A) Delhi B) Mumbai C) Kolkata")}
+function game(){add("ai","Game: Tic Tac Toe, Snake aur Ludo jaise games banwane ke liye Code Mode mein request likho.")}
 function voiceInput(){
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){add("ai","Voice input is browser mein supported nahi hai.");return}
- const r=new R();r.lang="hi-IN";r.interimResults=false;
- r.onresult=e=>{$("input").value=e.results[0][0].transcript;$("input").focus()};
- r.onerror=()=>add("ai","Microphone error. Permission check karein.");
- try{r.start()}catch(e){add("ai","Mic start nahi hua")}
+ if(!R){add("ai","Voice input supported nahi hai.");return}
+ const r=new R();r.lang="hi-IN";r.onresult=e=>$("input").value=e.results[0][0].transcript;r.start();
 }
 async function testAI(){
- $("testStatus").textContent="Testing...";
- try{
-  const a=await askAI([{role:"user",content:"Reply only OK"}],"chat");
-  $("testStatus").textContent="Connection successful: "+a;
- }catch(e){$("testStatus").textContent="Test failed: "+e.message}
+ $("status").textContent="Testing...";
+ try{$("status").textContent=await ask([{role:"user",content:"Reply only OK"}])}
+ catch(e){$("status").textContent=e.message}
 }
 </script>
 </body>
