@@ -3,259 +3,486 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ankit AI</title>
 <style>
-:root{--bg:#0b1020;--panel:#18233b;--accent:#806cff;--muted:#aab6ce}
+:root{--bg:#0b1020;--panel:#151d32;--panel2:#202b45;--text:#f4f6ff;--muted:#9eabc7;--accent:#7c8cff;--border:#2c3855}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-header{padding:14px;background:#111a30;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293653}
-.logo{font-size:22px;font-weight:bold;color:#b7aaff}
-.sub{font-size:11px;color:var(--muted);margin-top:4px}
-button{border:0;border-radius:11px;padding:10px;background:#293a5d;color:white;cursor:pointer}
-.tools{display:flex;gap:7px;padding:9px;overflow:auto}
-.tools button{white-space:nowrap;font-size:12px}
-#chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:95%;padding:13px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
-.user{align-self:flex-end;background:#6354cf}
-.ai{align-self:flex-start;background:var(--panel);border:1px solid #ffffff18}
-.actions{display:flex;gap:7px;margin-top:9px}
-.actions button{font-size:11px;padding:7px}
-.composer{display:flex;gap:7px;padding:10px;background:#111a30}
-#input{flex:1;min-width:0;border-radius:22px;padding:12px;background:#202d49;color:white;border:1px solid #425477}
-#send{background:var(--accent);font-size:18px}
-#preview{display:none;align-items:center;gap:10px;padding:8px}
-#preview img{width:55px;height:55px;object-fit:cover;border-radius:8px}
-#settings{display:none;position:fixed;inset:4%;z-index:5;background:#18233b;border:1px solid #60729a;border-radius:18px;padding:17px;overflow:auto}
-#settings input,#settings select{width:100%;padding:11px;background:#0b1428;color:white;border:1px solid #425477;border-radius:9px;margin:6px 0 13px}
-label{font-size:13px}
-.code{background:#080d19;color:#b9edff;padding:10px;border-radius:10px;white-space:pre-wrap;overflow:auto;max-height:320px;font-size:11px}
-.star{display:inline-block;position:relative;overflow:hidden;width:42px;height:42px;vertical-align:middle}
-.star i{position:absolute;top:-10px;color:#ffe58a;animation:fall 1s linear infinite}
-.star i:nth-child(2){left:30%;animation-delay:.3s}
-.star i:nth-child(3){left:60%;animation-delay:.6s}
-@keyframes fall{to{transform:translateY(50px);opacity:0}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+header{position:sticky;top:0;z-index:5;background:var(--panel);padding:13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.logo{font-size:21px;font-weight:bold}
+.status{font-size:12px;color:#8ee5a1;margin-top:4px}
+.toolbar{display:flex;gap:7px;padding:10px;overflow-x:auto;background:var(--bg)}
+.toolbar button{white-space:nowrap;background:var(--panel2);font-size:13px}
+.toolbar button.active{background:var(--accent)}
+#chat{padding:12px;max-width:900px;margin:auto;padding-bottom:190px}
+.msg{padding:13px;margin:12px 0;border-radius:14px;max-width:94%;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.user{background:#26375c;margin-left:auto}
+.ai{background:var(--panel);border:1px solid var(--border)}
+.msg img{max-width:100%;border-radius:10px;margin-top:8px}
+.msg pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#090d18;padding:12px;border-radius:9px}
+.msg-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.msg-actions button{font-size:12px;background:var(--panel2)}
+.composer{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--border);padding:10px;z-index:5}
+.preview{max-width:900px;margin:0 auto 8px}
+.preview img{max-height:100px;max-width:100px;border-radius:9px}
+.inputrow{max-width:900px;margin:auto;display:flex;gap:8px;align-items:flex-end}
+textarea{resize:vertical;min-height:45px;max-height:130px;flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px}
+.send{height:45px}
+.smallbtn{background:var(--panel2);height:45px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:18px}
+.panel{max-width:600px;margin:30px auto;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+.panel label{display:block;margin:14px 0 6px;color:var(--muted);font-size:13px}
+.panel input,.panel select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1}
+.close{background:#39445c}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+#thinking{display:none;position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.star{position:absolute;top:-30px;color:#fff7a8;font-size:18px;animation:fall 2.5s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.gameboard{display:grid;gap:6px;margin:15px auto;max-width:330px}
+.gameboard button{height:90px;font-size:32px;background:var(--panel2)}
+.gameboard.snake{grid-template-columns:repeat(10,1fr);gap:2px}
+.gameboard.snake button{height:auto;aspect-ratio:1;font-size:11px;padding:2px}
+.gameboard.ludo{grid-template-columns:repeat(5,1fr)}
+.gameboard.ludo button{height:55px;font-size:14px}
+a{color:#9db2ff}
 </style>
 </head>
 <body>
 <header>
- <div><div class="logo">✦ Ankit AI</div><div class="sub">Your Personal AI Assistant</div></div>
- <button onclick="openSettings()">⚙️</button>
+ <div>
+  <div class="logo">✨ Ankit AI</div>
+  <div class="status" id="status">● Ready</div>
+ </div>
+ <button onclick="openSettings()">⚙ Settings</button>
 </header>
-<div class="tools">
- <button onclick="toggleVoice()" id="voiceBtn">🔊 Voice ON</button>
- <button onclick="setMode('chat')">Chat</button>
- <button onclick="setMode('image')">Image</button>
- <button onclick="setMode('code')">Code</button>
- <button onclick="joke()">Joke</button>
- <button onclick="quiz()">Quiz</button>
- <button onclick="game()">Game</button>
- <button onclick="theme()">Theme</button>
+
+<div class="toolbar">
+ <button class="active" id="chatMode" onclick="setMode('chat',this)">Chat</button>
+ <button id="imageMode" onclick="setMode('image',this)">🎨 Image</button>
+ <button id="codeMode" onclick="setMode('code',this)">💻 Code</button>
+ <button onclick="joke()">😂 Joke</button>
+ <button onclick="quiz()">🧠 Quiz</button>
+ <button onclick="openGames()">🎮 Games</button>
+ <button onclick="voiceInput()">🎤 Voice</button>
+ <button onclick="toggleTheme()">🌙 Theme</button>
  <button onclick="clearChat()">Clear</button>
 </div>
-<div id="chat">
- <div class="msg ai">नमस्ते! Ankit AI में आपका स्वागत है। सवाल पूछो, फोटो भेजो या पूरा app/game code बनवाओ।</div>
-</div>
-<div id="preview">
- <img id="previewImg" alt="Selected photo">
- <span style="flex:1">Photo selected</span>
- <button onclick="removeImage()">✖</button>
-</div>
-<div class="composer">
- <button onclick="voiceInput()">🎤</button>
- <button onclick="$('file').click()">＋</button>
- <input id="input" placeholder="Ankit AI से पूछो..." onkeydown="if(event.key==='Enter')send()">
- <button id="send" onclick="send()">➤</button>
-</div>
-<input id="file" type="file" accept="image/*" hidden onchange="pickImage(event)">
-<div id="settings">
- <h3>⚙️ Settings</h3>
- <label>Provider</label>
- <select id="provider"><option value="auto">Auto</option><option value="gemini">Gemini only</option><option value="pollinations">Pollinations only</option></select>
- <label>Gemini Model</label>
- <input id="gmodel" value="gemini-2.5-flash">
- <label>Pollinations Model</label>
- <input id="pmodel" value="openai">
- <p style="font-size:12px;color:#bbc8df">API keys code में ANKIT_AI_CONFIG के अंदर बदल सकते हो। Settings में डाली गई keys इस browser में save होंगी।</p>
- <button onclick="saveSettings()">Save Settings</button>
- <button onclick="testAI()">Test AI</button>
- <button onclick="closeSettings()">Close</button>
- <div id="status"></div>
-</div>
-<script>
-// ========================================
-// ANKIT AI - API KEY CONFIGURATION
-// अपनी API keys केवल इसी जगह डालें
-// ========================================
-const ANKIT_AI_CONFIG={
- GEMINI_API_KEY:"",
- POLLINATIONS_API_KEY:"PASTE_YOUR_POLLINATIONS_API_KEY_HERE",
- AUTO_PROVIDER:true
-};
 
+<main id="chat">
+ <div class="msg ai">नमस्ते! Ankit AI में आपका स्वागत है। ✨
+ <br>आप मुझसे सवाल पूछ सकते हैं, Homework करवा सकते हैं, Code लिखवा सकते हैं और Image Generate कर सकते हैं।</div>
+</main>
+
+<div id="thinking"></div>
+
+<div class="composer">
+ <div class="preview" id="preview"></div>
+ <div class="inputrow">
+  <button class="smallbtn" onclick="document.getElementById('file').click()">📎</button>
+  <input id="file" type="file" accept="image/*" hidden onchange="pickImage(event)">
+  <textarea id="prompt" placeholder="यहाँ अपना सवाल लिखें..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>
+  <button class="send" id="sendBtn" onclick="send()">➤</button>
+ </div>
+ <div class="note" style="text-align:center;margin-top:6px">Enter = Send · Shift + Enter = New line</div>
+</div>
+
+<div class="overlay" id="settings">
+ <div class="panel">
+  <h2>⚙ Ankit AI Settings</h2>
+  <label>Gemini API Key</label>
+  <input id="gkey" type="password" placeholder="अपनी Gemini API Key यहाँ डालें" autocomplete="off">
+  <p class="note">Key केवल इस browser के local storage में save होगी। इसे सार्वजनिक HTML code में न डालें।</p>
+  <label>Gemini Chat Model</label>
+  <input id="gmodel" value="gemini-3.8-flash">
+  <label>Gemini Image Model</label>
+  <input id="imodel" value="gemini-3.1-flash-image">
+  <label>Voice Output</label>
+  <select id="voice">
+   <option value="on">ON</option>
+   <option value="off">OFF</option>
+  </select>
+  <div class="row">
+   <button onclick="saveSettings()">Save Settings</button>
+   <button class="close" onclick="closeSettings()">Close</button>
+  </div>
+  <div class="row"><button onclick="testAI()">Test AI</button></div>
+  <p class="note">ध्यान दें: Gemini API का उपयोग आपके Google AI Studio प्रोजेक्ट की उपलब्धता और उसकी usage limits पर निर्भर करता है।</p>
+ </div>
+</div>
+
+<div class="overlay" id="games">
+ <div class="panel">
+  <h2>🎮 Games</h2>
+  <div class="row">
+   <button onclick="startTic()">Tic Tac Toe</button>
+   <button onclick="startSnake()">Snake</button>
+   <button onclick="startLudo()">Ludo</button>
+  </div>
+  <div id="gameArea"></div>
+  <div class="row"><button class="close" onclick="closeGames()">Close Games</button></div>
+ </div>
+</div>
+
+<script>
 const $=id=>document.getElementById(id);
-let mode="chat",imageData=null,voiceOn=true,busy=false,history=[];
-function getKey(name){
- const saved=localStorage.getItem(name);
- if(saved)return saved;
- return name==="gkey"?ANKIT_AI_CONFIG.GEMINI_API_KEY:ANKIT_AI_CONFIG.POLLINATIONS_API_KEY;
-}
-function add(type,text){
- const d=document.createElement("div");d.className="msg "+type;
- const t=document.createElement("div");t.textContent=text;d.appendChild(t);
- if(type==="ai"){
-  const a=document.createElement("div");a.className="actions";
-  const b=document.createElement("button");b.textContent="🔊 सुनें";b.onclick=()=>speak(text,true);
-  const c=document.createElement("button");c.textContent="📋 Copy";c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.textContent="Copied ✓"}catch(e){c.textContent="Copy unavailable"}};
-  a.append(b,c);d.appendChild(a);
- }
- $("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;return d;
-}
-function speak(text,manual=false){
- if(!voiceOn&&!manual)return;
- if(!window.speechSynthesis)return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text.slice(0,8000));
- u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
- speechSynthesis.speak(u);
-}
-function toggleVoice(){voiceOn=!voiceOn;$("voiceBtn").textContent=voiceOn?"🔊 Voice ON":"🔇 Voice OFF";if(!voiceOn)speechSynthesis.cancel()}
-function setMode(m){mode=m;add("ai",m+" mode ON")}
+let mode="chat",imageData=null,voiceEnabled=true,history=[];
+let snakeTimer=null,snakeState=null,ticState=null,ludoState=null;
+
+function getKey(){return localStorage.getItem("gkey")||""}
+function getModel(){return localStorage.getItem("gmodel")||"gemini-3.8-flash"}
+function getImageModel(){return localStorage.getItem("imodel")||"gemini-3.1-flash-image"}
+
 function openSettings(){
- $("provider").value=localStorage.getItem("provider")||"auto";
- $("gmodel").value=localStorage.getItem("gmodel")||"gemini-2.5-flash";
- $("pmodel").value=localStorage.getItem("pmodel")||"openai";
+ $("gkey").value=getKey();
+ $("gmodel").value=getModel();
+ $("imodel").value=getImageModel();
+ $("voice").value=localStorage.getItem("voice")||"on";
  $("settings").style.display="block";
 }
 function closeSettings(){$("settings").style.display="none"}
 function saveSettings(){
- ["provider","gmodel","pmodel"].forEach(k=>localStorage.setItem(k,$(k).value));
- closeSettings();add("ai","Settings saved.");
+ if($("gkey").value.trim())localStorage.setItem("gkey",$("gkey").value.trim());
+ localStorage.setItem("gmodel",$("gmodel").value.trim()||"gemini-3.8-flash");
+ localStorage.setItem("imodel",$("imodel").value.trim()||"gemini-3.1-flash-image");
+ localStorage.setItem("voice",$("voice").value);
+ voiceEnabled=$("voice").value==="on";
+ alert("Settings saved!");
+ closeSettings();
 }
-function wait(){
- const d=document.createElement("div");d.className="msg ai";d.id="waiting";
- d.innerHTML='<span class="star"><i>✦</i><i>✧</i><i>✦</i></span> Ankit AI सोच रहा है...';
+function setStatus(t){$("status").textContent="● "+t}
+function setMode(m,btn){
+ mode=m;
+ document.querySelectorAll(".toolbar button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ $("prompt").placeholder=m==="image"?"किस तरह की Image बनानी है?":m==="code"?"कौन सा App या Game बनाना है?":"यहाँ अपना सवाल लिखें...";
+}
+function addMessage(who,text,extra){
+ const d=document.createElement("div");
+ d.className="msg "+who;
+ const t=document.createElement("div");
+ t.textContent=text;
+ d.appendChild(t);
+ if(extra){
+  if(extra.image){
+   const im=document.createElement("img");im.src=extra.image;d.appendChild(im);
+  }
+  if(extra.html){
+   const a=document.createElement("a");a.href=extra.html;a.download="ankit-ai-image.png";a.textContent="⬇ Download Image";d.appendChild(a);
+  }
+  if(extra.code){
+   const pre=document.createElement("pre");pre.textContent=extra.code;d.appendChild(pre);
+   const actions=document.createElement("div");actions.className="msg-actions";
+   const copy=document.createElement("button");copy.textContent="Copy Code";copy.onclick=()=>navigator.clipboard.writeText(extra.code);
+   actions.appendChild(copy);
+   const save=document.createElement("button");save.textContent="Save HTML";save.onclick=()=>downloadText(extra.code,"ankit-ai-code.html","text/html");
+   actions.appendChild(save);
+   d.appendChild(actions);
+  }
+ }
+ if(who==="ai"){
+  const actions=document.createElement("div");actions.className="msg-actions";
+  const speak=document.createElement("button");speak.textContent="🔊 Listen";speak.onclick=()=>speakText(text);
+  actions.appendChild(speak);
+  const copy=document.createElement("button");copy.textContent="Copy";copy.onclick=()=>navigator.clipboard.writeText(text);
+  actions.appendChild(copy);d.appendChild(actions);
+ }
  $("chat").appendChild(d);
+ window.scrollTo(0,document.body.scrollHeight);
+ return d;
 }
-function stopWait(){$("waiting")?.remove()}
-async function request(url,options){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);
- try{return await fetch(url,{...options,signal:controller.signal})}
- finally{clearTimeout(timer)}
+function downloadText(text,name,type){
+ const blob=new Blob([text],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();
+ URL.revokeObjectURL(url);
 }
-async function gemini(messages,vision=false){
- const k=getKey("gkey");
- if(!k||k.includes("PASTE_YOUR"))throw Error("Gemini API key code mein add karo.");
- const model=localStorage.getItem("gmodel")||"gemini-2.5-flash";
- const contents=messages.map(m=>{
-  const parts=[];
-  if(typeof m.content==="string")parts.push({text:m.content});
-  else m.content.forEach(p=>{
-   if(p.type==="text")parts.push({text:p.text});
-   if(p.type==="image_url"){
-    const x=p.image_url.url.match(/^data:(image\/[^;]+);base64,(.+)$/);
-    if(x)parts.push({inline_data:{mime_type:x[1],data:x[2]}});
-   }
-  });
-  return {role:m.role==="assistant"?"model":"user",parts};
+function showStars(){
+ const box=$("thinking");box.style.display="block";box.innerHTML="";
+ for(let i=0;i<24;i++){
+  const s=document.createElement("span");s.className="star";s.textContent="✦";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*2+"s";
+  s.style.animationDuration=(1.5+Math.random()*2)+"s";
+  box.appendChild(s);
+ }
+}
+function hideStars(){$("thinking").style.display="none"}
+
+async function geminiRequest(contents,model,config={}){
+ const key=getKey();
+ if(!key)throw new Error("Gemini API Key नहीं मिली। Settings खोलकर अपनी API Key डालें।");
+ const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+ const response=await fetch(url,{
+  method:"POST",
+  headers:{"Content-Type":"application/json","x-goog-api-key":key},
+  body:JSON.stringify({contents,generationConfig:config})
  });
- const r=await request("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
-  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},
-  body:JSON.stringify({contents,generationConfig:{temperature:.35,maxOutputTokens:6000}})
- });
- const j=await r.json();
- if(!r.ok)throw Error(j.error?.message||"Gemini HTTP "+r.status);
- const a=j.candidates?.[0]?.content?.parts?.map(x=>x.text||"").join("");
- if(!a)throw Error("Empty Gemini response");return a;
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error?.message||"Gemini API Error: "+response.status);
+ return data;
 }
-async function pollinations(messages){
- const k=getKey("pkey");
- if(!k||k.includes("PASTE_YOUR"))throw Error("Pollinations API key code mein add karo.");
- const r=await request("https://gen.pollinations.ai/v1/chat/completions",{
-  method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+k},
-  body:JSON.stringify({model:localStorage.getItem("pmodel")||"openai",messages,max_tokens:6000})
- });
- const j=await r.json();
- if(!r.ok)throw Error(j.error?.message||"Pollinations HTTP "+r.status);
- const a=j.choices?.[0]?.message?.content;
- if(!a)throw Error("Empty response");return typeof a==="string"?a:JSON.stringify(a);
+function extractText(data){
+ return (data.candidates?.[0]?.content?.parts||[]).filter(p=>p.text).map(p=>p.text).join("\n");
 }
-async function ask(messages){
- const p=localStorage.getItem("provider")||"auto";
- if(p==="gemini")return gemini(messages);
- if(p==="pollinations")return pollinations(messages);
- try{return await gemini(messages)}
- catch(e){if(getKey("pkey")&&!getKey("pkey").includes("PASTE_YOUR"))return pollinations(messages);throw e}
+function extractImage(data){
+ const parts=data.candidates?.[0]?.content?.parts||[];
+ const p=parts.find(x=>x.inlineData?.data);
+ return p?"data:"+(p.inlineData.mimeType||"image/png")+";base64,"+p.inlineData.data:null;
 }
-function pickImage(e){
- const f=e.target.files?.[0];if(!f)return;
- if(!f.type.startsWith("image/")){add("ai","Image file select karo.");return}
+function imagePart(data){
+ if(!data)return null;
+ const raw=data.split(",")[1];
+ const mime=data.match(/^data:(.*?);base64,/);
+ return {inlineData:{mimeType:mime?mime[1]:"image/jpeg",data:raw}};
+}
+function addHistory(role,text){
+ history.push({role,parts:[{text}]});
+ if(history.length>20)history=history.slice(-20);
+}
+
+async function send(){
+ const prompt=$("prompt").value.trim();
+ if(!prompt&&!imageData)return;
+ if(!prompt&&imageData){} 
+ $("prompt").value="";
+ const attached=imageData;
+ imageData=null;$("preview").innerHTML="";
+ addMessage("user",prompt||"Image uploaded",attached?{image:attached}:null);
+ showStars();setStatus("Thinking...");
+ $("sendBtn").disabled=true;
+ try{
+  if(mode==="image"){
+   await generateImage(prompt,attached);
+  }else{
+   let finalPrompt=prompt;
+   if(mode==="code")finalPrompt=
+    "You are an expert software developer. Write the COMPLETE, working code for the requested app or game. Never omit sections, never use placeholders such as 'rest of code here'. Include all HTML, CSS and JavaScript in one complete file when possible. Explain how to run it. User request: "+prompt;
+   else finalPrompt=
+    "You are Ankit AI, a helpful assistant. Answer clearly and completely. If the user asks homework in Sanskrit, answer in Sanskrit. Otherwise answer in the language of the question. If an image is attached, read it carefully and answer the question about it. Do not invent unreadable text. User: "+prompt;
+   const parts=[{text:finalPrompt}];
+   if(attached){const p=imagePart(attached);if(p)parts.push(p)}
+   const contents=[...history,{role:"user",parts}];
+   const data=await geminiRequest(contents,getModel(),{temperature:0.7,maxOutputTokens:8192});
+   const answer=extractText(data)||"इस बार कोई Text Response नहीं मिला।";
+   addMessage("ai",answer);
+   addHistory("user",prompt);
+   addHistory("model",answer);
+   if(voiceEnabled)speakText(answer);
+  }
+ }catch(e){
+  addMessage("ai","Error: "+e.message);
+  setStatus("Error");
+ }finally{
+  hideStars();$("sendBtn").disabled=false;
+  if($("status").textContent.includes("Thinking"))setStatus("Ready");
+ }
+}
+
+async function generateImage(prompt,attached){
+ if(!prompt)throw new Error("Image बनाने के लिए Prompt लिखें।");
+ const parts=[{text:"Generate an image based on this request. Return the generated image, not only a description: "+prompt}];
+ if(attached){const p=imagePart(attached);if(p)parts.push(p)}
+ const data=await geminiRequest([{role:"user",parts}],getImageModel(),{responseModalities:["TEXT","IMAGE"]});
+ const img=extractImage(data);
+ if(!img){
+  const txt=extractText(data);
+  throw new Error(txt||"API ने Image नहीं लौटाई। Image Model और API access जाँचें।");
+ }
+ addMessage("ai","आपकी Image तैयार है ✨",{image:img,html:img});
+}
+
+function pickImage(event){
+ const f=event.target.files[0];if(!f)return;
+ if(!f.type.startsWith("image/")){alert("कृपया Image चुनें।");return}
  const reader=new FileReader();
  reader.onload=()=>{
   const im=new Image();
   im.onload=()=>{
-   const scale=Math.min(1,1400/Math.max(im.width,im.height));
-   const c=document.createElement("canvas");c.width=im.width*scale;c.height=im.height*scale;
+   const c=document.createElement("canvas");
+   const scale=Math.min(1,1200/im.width,1200/im.height);
+   c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-   imageData=c.toDataURL("image/jpeg",.82);
-   $("previewImg").src=imageData;$("preview").style.display="flex";
-  };im.src=reader.result;
- };reader.readAsDataURL(f);e.target.value="";
+   imageData=c.toDataURL("image/jpeg",0.82);
+   $("preview").innerHTML='<img src="'+imageData+'"> <button class="smallbtn" onclick="removeImage()">Remove</button>';
+  };
+  im.src=reader.result;
+ };
+ reader.readAsDataURL(f);event.target.value="";
 }
-function removeImage(){imageData=null;$("preview").style.display="none"}
-async function send(){
- const q=$("input").value.trim(),img=imageData;
- if((!q&&!img)||busy)return;
- busy=true;$("input").value="";
- const u=add("user",q||"Photo question");if(img){const im=document.createElement("img");im.src=img;u.appendChild(im);removeImage()}
- wait();
- try{
-  let prompt=q;
-  if(mode==="code")prompt="Create a complete working single-file HTML app with CSS and JavaScript. Include all functions, no TODO placeholders, and all buttons must work. User request: "+q;
-  const system="You are Ankit AI. Answer in the user's language. Sanskrit questions must be answered in Sanskrit Devanagari. For code requests provide the complete project, not fragments.";
-  let messages=[{role:"user",content:system+"\n"+prompt}];
-  let ans;
-  if(img)ans=await gemini([{role:"user",content:[{type:"text",text:system+"\nSolve the homework in the image. Answer in the same language as the question. "+q},{type:"image_url",image_url:{url:img}}]}],true);
-  else ans=await ask(messages);
-  stopWait();
-  if(mode==="code")showCode(ans);else add("ai",ans);
-  if(voiceOn)speak(ans);
- }catch(e){stopWait();add("ai","Error: "+e.message)}
- busy=false;
+function removeImage(){imageData=null;$("preview").innerHTML=""}
+
+function speakText(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-US";
+ speechSynthesis.speak(u);
 }
-function showCode(raw){
- let code=raw.replace(/^```html\s*/i,"").replace(/\s*```$/,"");
- const d=add("ai","Complete code ready.");
- const pre=document.createElement("pre");pre.className="code";pre.textContent=code;d.appendChild(pre);
- const row=document.createElement("div");row.className="actions";
- const copy=document.createElement("button");copy.textContent="Copy Code";copy.onclick=()=>navigator.clipboard.writeText(code);
- const save=document.createElement("button");save.textContent="Save HTML";save.onclick=()=>download(code);
- const run=document.createElement("button");run.textContent="Preview";run.onclick=()=>{const url=URL.createObjectURL(new Blob([code],{type:"text/html"}));window.open(url,"_blank")};
- row.append(copy,save,run);d.appendChild(row);
-}
-function download(code){
- const a=document.createElement("a"),url=URL.createObjectURL(new Blob([code],{type:"text/html"}));
- a.href=url;a.download="Ankit_AI_Project.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-function clearChat(){if(confirm("Clear chat?")){$("chat").innerHTML="";history=[]}}
-function theme(){
- const c=["#0b1020","#171020","#09221f","#20120c"];
- theme.n=(theme.n||0)+1;document.documentElement.style.setProperty("--bg",c[theme.n%4]);
-}
-function joke(){add("ai",["Teacher: Homework? Student: Network nahi tha! 😂","Computer ka favourite drink? Java! 😂"][Math.floor(Math.random()*2)])}
-function quiz(){add("ai","Quiz: भारत की राजधानी क्या है? A) Delhi B) Mumbai C) Kolkata")}
-function game(){add("ai","Game: Tic Tac Toe, Snake aur Ludo jaise games banwane ke liye Code Mode mein request likho.")}
 function voiceInput(){
- const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){add("ai","Voice input supported nahi hai.");return}
- const r=new R();r.lang="hi-IN";r.onresult=e=>$("input").value=e.results[0][0].transcript;r.start();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("इस Browser में Voice Input उपलब्ध नहीं है।");return}
+ const r=new SR();r.lang="hi-IN";r.interimResults=false;
+ r.onresult=e=>{$("prompt").value=e.results[0][0].transcript};
+ r.onerror=()=>alert("Voice Input नहीं चल पाया।");
+ r.start();
+}
+function toggleTheme(){
+ const light=document.body.dataset.theme!=="light";
+ document.body.dataset.theme=light?"light":"dark";
+ if(light){
+  document.documentElement.style.setProperty("--bg","#f3f5fb");
+  document.documentElement.style.setProperty("--panel","#fff");
+  document.documentElement.style.setProperty("--panel2","#e4e9f5");
+  document.documentElement.style.setProperty("--text","#182039");
+  document.documentElement.style.setProperty("--muted","#65708a");
+  document.documentElement.style.setProperty("--border","#d7deec");
+ }else{
+  document.documentElement.style.setProperty("--bg","#0b1020");
+  document.documentElement.style.setProperty("--panel","#151d32");
+  document.documentElement.style.setProperty("--panel2","#202b45");
+  document.documentElement.style.setProperty("--text","#f4f6ff");
+  document.documentElement.style.setProperty("--muted","#9eabc7");
+  document.documentElement.style.setProperty("--border","#2c3855");
+ }
+}
+function clearChat(){
+ if(!confirm("क्या आप पूरी Chat Clear करना चाहते हैं?"))return;
+ $("chat").innerHTML="";history=[];
+ addMessage("ai","Chat साफ हो गई। अब नया सवाल पूछें।");
+}
+function joke(){
+ const jokes=["टीचर: बताओ सबसे ज्यादा समझदार कौन है? छात्र: जो परीक्षा में सवाल छोड़ दे और घर आकर उसका जवाब बता दे!","कंप्यूटर ने छुट्टी क्यों ली? क्योंकि उसका दिमाग Hang हो गया था!"];
+ addMessage("ai",jokes[Math.floor(Math.random()*jokes.length)]);
+}
+function quiz(){
+ const qs=[["भारत की राजधानी क्या है?",["पटना","नई दिल्ली","मुंबई"],1],["संस्कृत में जल को क्या कहते हैं?",["अग्नि","जलम्","वायु"],1],["भारत का राष्ट्रीय पशु कौन है?",["बाघ","हाथी","सिंह"],0]];
+ const q=qs[Math.floor(Math.random()*qs.length)];
+ const d=addMessage("ai","Quiz: "+q[0]);
+ q[1].forEach((v,i)=>{
+  const b=document.createElement("button");b.textContent=v;b.style.margin="5px";
+  b.onclick=()=>{d.querySelectorAll("button").forEach(x=>x.disabled=true);addMessage("ai",i===q[2]?"सही जवाब! 🎉":"सही जवाब: "+q[1][q[2]])};
+  d.appendChild(b);
+ });
 }
 async function testAI(){
- $("status").textContent="Testing...";
- try{$("status").textContent=await ask([{role:"user",content:"Reply only OK"}])}
- catch(e){$("status").textContent=e.message}
+ try{
+  setStatus("Testing...");
+  const d=await geminiRequest([{role:"user",parts:[{text:"Reply only: Ankit AI connected"}]}],getModel(),{maxOutputTokens:80});
+  alert(extractText(d)||"Connected");
+  setStatus("Connected");
+ }catch(e){alert(e.message);setStatus("Error")}
 }
+
+/* GAMES */
+function openGames(){$("games").style.display="block";$("gameArea").innerHTML="एक Game चुनें।"}
+function closeGames(){
+ $("games").style.display="none";
+ if(snakeTimer)clearInterval(snakeTimer);
+}
+function startTic(){
+ if(snakeTimer)clearInterval(snakeTimer);
+ ticState=Array(9).fill("");
+ let turn="X";
+ const area=$("gameArea");area.innerHTML="<h3>Tic Tac Toe</h3><p id='ticStatus'>Player X की बारी</p>";
+ const board=document.createElement("div");board.className="gameboard";
+ for(let i=0;i<9;i++){
+  const b=document.createElement("button");b.textContent="";
+  b.onclick=()=>{
+   if(ticState[i]||winner())return;
+   ticState[i]=turn;b.textContent=turn;
+   const w=winner();
+   if(w){$("ticStatus").textContent=w+" जीत गया! 🎉";return}
+   if(ticState.every(Boolean)){$("ticStatus").textContent="Match Draw!";return}
+   turn=turn==="X"?"O":"X";$("ticStatus").textContent="Player "+turn+" की बारी";
+  };
+  board.appendChild(b);
+ }
+ area.appendChild(board);
+ function winner(){
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for(const [a,b,c] of lines)if(ticState[a]&&ticState[a]===ticState[b]&&ticState[a]===ticState[c])return ticState[a];
+  return "";
+ }
+}
+function startSnake(){
+ if(snakeTimer)clearInterval(snakeTimer);
+ const area=$("gameArea");
+ area.innerHTML="<h3>Snake Game</h3><p>Arrow keys या नीचे के buttons से Snake चलाएँ।</p>";
+ const canvas=document.createElement("canvas");canvas.width=300;canvas.height=300;
+ canvas.style.width="100%";canvas.style.maxWidth="300px";canvas.style.display="block";canvas.style.margin="auto";canvas.style.background="#101a2d";
+ area.appendChild(canvas);
+ const ctx=canvas.getContext("2d"),size=15;
+ snakeState={body:[{x:10,y:10},{x:9,y:10},{x:8,y:10}],dir:{x:1,y:0},food:{x:15,y:10},over:false,score:0};
+ function food(){snakeState.food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}
+ function draw(){
+  if(snakeState.over)return;
+  const s=snakeState,head={x:s.body[0].x+s.dir.x,y:s.body[0].y+s.dir.y};
+  if(head.x<0||head.x>=20||head.y<0||head.y>=20||s.body.some(p=>p.x===head.x&&p.y===head.y)){
+   s.over=true;clearInterval(snakeTimer);addMessage("ai","Snake Game खत्म! Score: "+s.score);return;
+  }
+  s.body.unshift(head);
+  if(head.x===s.food.x&&head.y===s.food.y){s.score++;food()}else s.body.pop();
+  ctx.clearRect(0,0,300,300);
+  ctx.fillStyle="#7c8cff";s.body.forEach(p=>ctx.fillRect(p.x*size,p.y*size,size-1,size-1));
+  ctx.fillStyle="#ff5e76";ctx.fillRect(s.food.x*size,s.food.y*size,size,size);
+  ctx.fillStyle="white";ctx.fillText("Score: "+s.score,5,12);
+ }
+ function direction(x,y){
+  if(snakeState.dir.x+x===0&&snakeState.dir.y+y===0)return;
+  snakeState.dir={x,y};
+ }
+ document.onkeydown=e=>{
+  if(!snakeState||snakeState.over)return;
+  if(e.key==="ArrowUp")direction(0,-1);
+  if(e.key==="ArrowDown")direction(0,1);
+  if(e.key==="ArrowLeft")direction(-1,0);
+  if(e.key==="ArrowRight")direction(1,0);
+ };
+ const controls=document.createElement("div");controls.className="row";
+ [["⬆",0,-1],["⬇",0,1],["⬅",-1,0],["➡",1,0]].forEach(([t,x,y])=>{
+  const b=document.createElement("button");b.textContent=t;b.onclick=()=>direction(x,y);controls.appendChild(b);
+ });
+ area.appendChild(controls);
+ snakeTimer=setInterval(draw,140);
+}
+
+/* Simple two-player Ludo race */
+function startLudo(){
+ if(snakeTimer)clearInterval(snakeTimer);
+ ludoState={pos:[0,0],turn:0};
+ const area=$("gameArea");
+ area.innerHTML="<h3>🎲 Ludo Race - 2 Players</h3><p>दोनों खिलाड़ी 1 से 30 तक पहुँचने की कोशिश करेंगे। जीतने के लिए 6 की जरूरत नहीं है।</p>";
+ const board=document.createElement("div");board.className="gameboard ludo";board.id="ludoBoard";
+ for(let i=0;i<30;i++){
+  const b=document.createElement("button");b.textContent=i+1;b.disabled=true;board.appendChild(b);
+ }
+ area.appendChild(board);
+ const info=document.createElement("p");info.id="ludoInfo";area.appendChild(info);
+ const dice=document.createElement("button");dice.textContent="🎲 Roll Dice";dice.onclick=()=>{
+  const n=Math.floor(Math.random()*6)+1;
+  const p=ludoState.turn;ludoState.pos[p]=Math.min(30,ludoState.pos[p]+n);
+  const cells=board.children;
+  [...cells].forEach((c,i)=>{
+   c.textContent=(i+1);
+   if(ludoState.pos[0]===i+1)c.textContent="🔴";
+   if(ludoState.pos[1]===i+1)c.textContent="🟢";
+   if(ludoState.pos[0]===i+1&&ludoState.pos[1]===i+1)c.textContent="🔴🟢";
+  });
+  if(ludoState.pos[p]>=30){info.textContent="Player "+(p+1)+" जीत गया! 🎉";dice.disabled=true;return}
+  info.textContent="Player "+(p+1)+" ने "+n+" चलाया। अगली बारी Player "+(p===0?2:1)+" की।";
+  ludoState.turn=1-p;
+ };
+ area.appendChild(dice);
+ info.textContent="Player 1 की बारी।";
+}
+
+$("prompt").focus();
 </script>
 </body>
 </html>
